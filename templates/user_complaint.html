@@ -1,0 +1,271 @@
+{% include 'user_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Complaints
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Complaint Submission Form -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="complaint-form-card shadow-sm">
+                <form method="POST" class="complaint-form">
+                    <div class="form-group">
+                        <label for="user_complaint"><i class="fas fa-comment-alt"></i> Submit a Complaint</label>
+                        <textarea name="user_complaint" id="user_complaint" rows="3" placeholder="Enter your complaint" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" name="login" class="btn btn-submit">Submit Complaint</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Complaints List -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="complaints-list">
+                {% for i in reply %}
+                <div class="complaint-card shadow-sm">
+                    <div class="complaint-header">
+                        <span class="complaint-date"><i class="fas fa-calendar-alt"></i> {{i.date}}</span>
+                    </div>
+                    <div class="complaint-body">
+                        <div class="complaint-item">
+                            <span class="complaint-label"><i class="fas fa-comment-alt"></i> Complaint</span>
+                            <p class="complaint-text">{{i.complaint}}</p>
+                        </div>
+                        <div class="complaint-item">
+                            <span class="complaint-label"><i class="fas fa-reply"></i> Reply</span>
+                            <p class="complaint-text">{{i.reply | default:"No reply yet"}}</p>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+<br><br>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #e8eaf6; /* Soft lavender background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #333333; /* Darker text for contrast */
+        --text-dark: #666666; /* Darker gray for secondary text */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Complaint Form Styling */
+    .complaint-form-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .complaint-form-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .complaint-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: #ffffff;
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+        transform: scale(1.05);
+    }
+
+    /* Complaints List Styling */
+    .complaints-list {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .complaint-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .complaint-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .complaint-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 10px 15px;
+        color: #ffffff;
+        font-size: 0.9rem;
+        font-weight: 500;
+    }
+
+    .complaint-date {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .complaint-date i {
+        font-size: 1rem;
+    }
+
+    .complaint-body {
+        padding: 15px;
+        background-color: var(--background); /* Soft lavender for body */
+    }
+
+    .complaint-item {
+        margin-bottom: 15px;
+    }
+
+    .complaint-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 5px;
+    }
+
+    .complaint-label i {
+        color: var(--primary);
+        font-size: 1rem;
+    }
+
+    .complaint-text {
+        color: var(--text);
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.5;
+        word-wrap: break-word;
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .complaint-form-card, .complaint-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+            min-height: 60px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .complaint-header {
+            font-size: 0.8rem;
+        }
+
+        .complaint-text {
+            font-size: 0.875rem;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

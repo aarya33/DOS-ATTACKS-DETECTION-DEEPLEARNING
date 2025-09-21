@@ -1,0 +1,131 @@
+{% include 'user_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Transaction History
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Transaction Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered custom-table" style="margin-bottom: 200px;">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Amount</th>
+                    <th scope="col">Type</th>
+                    <th scope="col">Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in trans %}
+                <tr>
+                    <td class="fw-medium">{{i.amount}}</td>
+                    <td>{{i.type}}</td>
+                    <td>{{i.date}}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #2d1b47; /* Deep purple-gray background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #ffffff; /* White text for contrast */
+        --text-dark: #333333; /* Dark text for readability */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Table Styling */
+    .custom-table {
+        box-shadow: 0 4px 12px var(--shadow); /* Deeper shadow for more depth */
+        border-radius: 0.5rem;
+        overflow: hidden;
+        background-color: #fff;
+        border: 1px solid var(--primary-light); /* Subtle purple border */
+    }
+
+    .table-dark {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light)); /* Gradient header */
+        --bs-table-bg: transparent; /* Override Bootstrap default */
+        --bs-table-color: var(--text);
+    }
+
+    .table th {
+        font-weight: 600;
+        padding: 15px; /* Increased padding for a premium feel */
+        text-align: center; /* Center headings */
+        vertical-align: middle;
+        color: var(--text);
+        border-bottom: 2px solid var(--primary-light); /* Stronger separation */
+    }
+
+    .table tbody tr {
+        transition: background-color 0.3s ease, transform 0.2s ease; /* Smooth hover effects */
+    }
+
+    .table td {
+        vertical-align: middle;
+        padding: 12px;
+        text-align: center; /* Center data */
+        color: var(--text-dark);
+        border-bottom: 1px solid #dee2e6; /* Subtle row separation */
+    }
+
+    .table tbody tr:hover {
+        background-color: #f1f3f5; /* Slightly darker hover */
+        transform: translateY(-2px); /* Slight lift on hover */
+        box-shadow: 0 2px 4px var(--shadow); /* Shadow on hover */
+    }
+
+    .table tbody tr:last-child td {
+        border-bottom: none; /* Clean finish */
+    }
+
+    .fw-medium {
+        font-weight: 500;
+        color: var(--primary); /* Purple for amounts */
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light)); /* Match table header */
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important; /* Updated to Polaris Purple */
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .custom-table {
+            font-size: 0.875rem;
+        }
+
+        .table td, .table th {
+            padding: 8px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

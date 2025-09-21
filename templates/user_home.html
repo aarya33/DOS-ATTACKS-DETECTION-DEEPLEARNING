@@ -1,0 +1,157 @@
+{% include 'user_header.html' %}
+
+<div class="user-welcome-container">
+    <center>
+        <h1 class="welcome-title">WELCOME USER</h1>
+    </center>
+    <div class="orb-background"></div>
+</div>
+
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --text-light: #ffffff; /* White text */
+        --shadow: rgba(0, 0, 0, 0.3);
+        --gradient-dark: #1a0d2e; /* Deep dark purple for gradient */
+    }
+
+    /* Container */
+    .user-welcome-container {
+        position: relative;
+        min-height: 100vh;
+        background: linear-gradient(135deg, var(--gradient-dark), var(--primary)); /* Gradient background */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        overflow: hidden;
+        padding-top: 200px;
+        padding-bottom: 200px;
+    }
+
+    /* Glowing Orb Background */
+    .orb-background {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: 0;
+        overflow: hidden;
+    }
+
+    .orb-background::before {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAAXNSR0IArs4c6QAAAB9JREFUGFdjZGBg+M9A8J+B4D8DwX8Ggv8MBO8ZCP4zEPwB4z8K2gAAAABJRU5ErkJggg==') repeat; /* Subtle texture */
+        opacity: 0.1;
+    }
+
+    .orb-background::after {
+        content: '';
+        position: absolute;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, var(--primary-light) 10%, transparent 70%);
+        opacity: 0.4;
+        top: 20%;
+        left: 20%;
+        animation: orb 12s ease-in-out infinite;
+    }
+
+    @keyframes orb {
+        0%, 100% {
+            transform: translate(0, 0) scale(1);
+            opacity: 0.4;
+        }
+        50% {
+            transform: translate(50vw, 50vh) scale(1.5);
+            opacity: 0.6;
+        }
+    }
+
+    /* Additional Orbs for Variety */
+    .orb-background {
+        position: relative;
+    }
+
+    .orb-background::after:nth-child(2) {
+        top: 60%;
+        left: 70%;
+        animation-delay: 3s;
+        width: 150px;
+        height: 150px;
+    }
+
+    .orb-background::after:nth-child(3) {
+        top: 40%;
+        left: 30%;
+        animation-delay: 6s;
+        width: 180px;
+        height: 180px;
+    }
+
+    /* Welcome Title */
+    .welcome-title {
+        font-family: 'Poppins', sans-serif;
+        font-size: 48px;
+        color: var(--text-light);
+        text-shadow: 0 4px 8px var(--shadow);
+        letter-spacing: 1px;
+        position: relative;
+        animation: slideIn 1s ease-out forwards;
+        margin: 0; /* Remove default margin to match original spacing */
+    }
+
+    .welcome-title::after {
+        content: '';
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    @keyframes slideIn {
+        0% {
+            opacity: 0;
+            transform: translateY(50px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .welcome-title {
+            font-size: 36px;
+        }
+
+        .orb-background::after {
+            width: 150px;
+            height: 150px;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .welcome-title {
+            font-size: 28px;
+        }
+
+        .orb-background::after {
+            width: 100px;
+            height: 100px;
+        }
+    }
+</style>

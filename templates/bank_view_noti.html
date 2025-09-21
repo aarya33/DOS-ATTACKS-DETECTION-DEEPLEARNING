@@ -1,0 +1,182 @@
+{% include 'bank_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Notifications
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Notifications Timeline -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-8">
+            <div class="notifications-timeline">
+                {% for i in noti %}
+                <div class="notification-item">
+                    <div class="timeline-dot"></div>
+                    <div class="notification-card shadow-sm">
+                        <div class="notification-content">
+                            <p class="notification-text"><i class="fas fa-bell"></i> {{i.notification}}</p>
+                            <span class="notification-date"><i class="fas fa-calendar-alt"></i> {{i.date}}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #2d1b47; /* Deep purple-gray background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #e6e6e6; /* Very light gray text */
+        --text-dark: #b3b3b3; /* Darker gray text for secondary */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Notifications Timeline Styling */
+    .notifications-timeline {
+        position: relative;
+        padding: 20px 0;
+    }
+
+    .notifications-timeline::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 2px;
+        height: 100%;
+        background-color: var(--primary-light);
+    }
+
+    .notification-item {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 30px;
+    }
+
+    .timeline-dot {
+        position: absolute;
+        width: 12px;
+        height: 12px;
+        background-color: var(--primary);
+        border-radius: 50%;
+        z-index: 1;
+        left: 50%;
+        transform: translateX(-50%);
+        box-shadow: 0 0 0 4px var(--background);
+    }
+
+    .notification-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 15px 20px;
+        width: 100%;
+        max-width: 400px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef); /* Subtle gradient */
+    }
+
+    .notification-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .notification-content {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .notification-text {
+        margin: 0;
+        font-size: 1rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        word-wrap: break-word;
+    }
+
+    .notification-text i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .notification-date {
+        font-size: 0.85rem;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .notification-date i {
+        color: var(--primary-light);
+        font-size: 1rem;
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .notifications-timeline::before {
+            left: 20px;
+        }
+
+        .notification-item {
+            justify-content: flex-start;
+            margin-bottom: 25px;
+        }
+
+        .timeline-dot {
+            left: 20px;
+        }
+
+        .notification-card {
+            width: 100%;
+            max-width: none;
+            margin-left: 40px;
+        }
+
+        .notification-text {
+            font-size: 0.9rem;
+        }
+
+        .notification-date {
+            font-size: 0.8rem;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

@@ -1,0 +1,226 @@
+{% include 'public_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Register Here
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Registration Form -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="register-card shadow-sm">
+                <form method="POST" enctype="multipart/form-data" class="register-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-user"></i> Name</label>
+                        <input type="text" name="name" id="name" class="form-control" pattern="[a-zA-Z ]+" title="Alphabets Only" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="img"><i class="fas fa-camera"></i> Photo</label>
+                        <input type="file" name="img" id="img" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                        <input type="text" name="phone" id="phone" class="form-control" pattern="[0-9]{10}" title="10 Digits Only">
+                    </div>
+                    <div class="form-group">
+                        <label for="place"><i class="fas fa-map-marker-alt"></i> Place</label>
+                        <input type="text" name="place" id="place" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pin"><i class="fas fa-map-pin"></i> Pin</label>
+                        <input type="text" name="pin" id="pin" class="form-control" pattern="[0-9]{6}" title="6 Digits Only" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-venus-mars"></i> Gender</label>
+                        <div class="gender-options">
+                            <input type="radio" name="gender" id="male" value="male" checked>
+                            <label for="male" class="radio-label">Male</label>
+                            <input type="radio" name="gender" id="female" value="female">
+                            <label for="female" class="radio-label">Female</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="age"><i class="fas fa-calendar-alt"></i> Age</label>
+                        <input type="text" name="age" id="age" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="id_proof"><i class="fas fa-id-card"></i> ID Proof</label>
+                        <input type="file" name="id_proof" id="id_proof" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" name="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user_uname"><i class="fas fa-user-circle"></i> Username</label>
+                        <input type="text" name="user_uname" id="user_uname" class="form-control" pattern=".*[A-Za-z].*" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="user_upsw"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" name="user_upsw" id="user_upsw" class="form-control" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="submit" name="login" class="btn btn-submit" value="Register">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #e8eaf6; /* Soft lavender background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #333333; /* Darker text for contrast */
+        --text-dark: #666666; /* Darker gray for secondary text */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Register Card */
+    .register-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+        margin-bottom: 200px; /* Retained your original spacing */
+    }
+
+    .register-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    /* Gender Radio Buttons */
+    .gender-options {
+        display: flex;
+        gap: 20px;
+    }
+
+    .gender-options input[type="radio"] {
+        margin-right: 5px;
+    }
+
+    .gender-options .radio-label {
+        font-size: 1rem;
+        color: var(--text-dark);
+        cursor: pointer;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: #ffffff; /* White text for contrast */
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+        transform: scale(1.05); /* Slight scale-up for interactivity */
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .register-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .gender-options {
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

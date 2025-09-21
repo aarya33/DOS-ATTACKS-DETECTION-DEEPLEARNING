@@ -1,0 +1,161 @@
+{% include 'admin_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Complaint Reply
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Reply Form -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="reply-card shadow-sm">
+                <form method="POST" class="reply-form">
+                    <div class="form-group">
+                        <label for="reply"><i class="fas fa-comment"></i> Reply</label>
+                        <textarea name="reply" id="reply" rows="4" placeholder="Enter your reply" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <input type="submit" name="login" class="btn btn-submit" value="Send Reply">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #e8eaf6; /* Soft lavender background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #333333; /* Darker text for contrast */
+        --text-dark: #666666; /* Darker gray for secondary text */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Reply Card */
+    .reply-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+        margin-bottom: 200px; /* Retained your original spacing */
+    }
+
+    .reply-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        resize: vertical;
+        min-height: 80px; /* Retained for usability */
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: #ffffff; /* White text for contrast */
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .reply-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

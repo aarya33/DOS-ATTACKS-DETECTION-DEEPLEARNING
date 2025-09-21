@@ -1,0 +1,129 @@
+{% include 'admin_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Complaints
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Complaints Table -->
+    <div class="table-responsive">
+        <table class="table table-hover table-bordered custom-table" style="margin-bottom: 200px;">
+            <thead class="table-dark">
+                <tr>
+                    <th scope="col">Date</th>
+                    <th scope="col">Complaint</th>
+                    <th scope="col">Reply</th>
+                    <th scope="col">Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for i in complaints %}
+                <tr>
+                    <td>{{i.date}}</td>
+                    <td class="complaint-text">{{i.complaint}}</td>
+                    <td>{{i.reply | default:"No reply yet"}}</td>
+                    <td>
+                        <a href="send_reply/{{i.complaint_id}}" class="btn btn-sm btn-primary">
+                            Send Reply
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Table Styling */
+    .custom-table {
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); /* Default shadow for the table */
+        border-radius: 0.375rem;
+        overflow: hidden;
+        background-color: #f8f6fc; /* Light purple for the table background */
+    }
+
+    .table-dark {
+        --bs-table-bg: #673ab7; /* Deep purple */
+        --bs-table-color: #fff;
+    }
+
+    .table tbody tr {
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease; /* Smooth transition for hover effects */
+    }
+
+    .table tbody tr:hover {
+        background-color: #d1c4e9; /* Soft lavender for hover effect */
+        transform: translateY(-5px); /* Lifts the row slightly for the pop-up effect */
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); /* Enhanced shadow for a 3D appearance */
+    }
+
+    .table td, .table th {
+        vertical-align: middle;
+        padding: 12px; /* Increased padding for better spacing */
+    }
+
+    .complaint-text {
+        max-width: 400px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .btn-primary {
+        background-color: #512da8; /* Dark purple for buttons */
+        border-color: #512da8;
+    }
+
+    .btn-primary:hover {
+        background-color: #311b92; /* Even darker purple on hover */
+        border-color: #311b92;
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, #512da8, #673ab7); /* Polaris Purple gradient */
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: #512da8 !important; /* Deep purple for headings */
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .custom-table {
+            font-size: 0.875rem;
+        }
+
+        .table td, .table th {
+            padding: 8px; /* Reduced padding for smaller screens */
+        }
+
+        .btn-sm {
+            padding: 0.25rem 0.5rem;
+            font-size: 0.75rem;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+
+        .complaint-text {
+            max-width: 200px;
+        }
+    }
+</style>

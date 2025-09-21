@@ -1,0 +1,151 @@
+{% include 'public_header.html' %}
+
+<center>
+    <h2 style="margin-top: 200px; color: #6f42c1;">Login here</h2><br>
+
+    <div class="postcard-container">
+        <form method="post">
+            <table style="margin-bottom: 200px;">
+                <tr>
+                    <td><input type="text" name="uname" placeholder="Username" class="form-control" pattern=".*[A-Za-z].*" title="Username must contain at least one alphabetic character" required></td>
+                </tr>
+                <tr>
+                    <td><input type="password" name="passw" placeholder="Password" class="form-control" required></td>
+                </tr>
+                <tr style="height: 20px;"></tr>
+                <tr>
+                    <td colspan="2" align="center"><input type="submit" name="login" class="btn btn-submit" value="Login"></td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</center>
+
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --text: #333333; /* Dark text for readability */
+        --text-light: #ffffff; /* White text for button */
+        --postcard-bg: #2d1b47; /* Deep purple-gray for postcard */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Center container (background remains default white) */
+    center {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        background: #ffffff; /* Ensure light background */
+    }
+
+    /* Postcard Container */
+    .postcard-container {
+        max-width: 300px;
+        width: 100%;
+        background: var(--postcard-bg); /* Changed to deep purple-gray */
+        border: 2px solid var(--primary);
+        border-radius: 10px;
+        padding: 20px;
+        box-shadow: 5px 5px 15px var(--shadow);
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Postcard Texture */
+    .postcard-container::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAYAAACp8Z5+AAAAAXNSR0IArs4c6QAAAB9JREFUGFdjZGBg+M9A8J+B4D8DwX8Ggv8MBO8ZCP4zEPwB4z8K2gAAAABJRU5ErkJggg==') repeat; /* Subtle paper texture */
+        opacity: 0.3;
+        z-index: 0;
+    }
+
+    /* Form Table Styling */
+    table {
+        max-width: 100%;
+        width: 100%;
+        position: relative;
+        z-index: 1; /* Ensure form elements are above the texture */
+    }
+
+    /* Input Styling */
+    .form-control {
+        padding: 10px 12px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary);
+        font-size: 0.9rem;
+        color: var(--text);
+        background-color: #ffffff;
+        transition: all 0.3s ease;
+        height: 45px;
+        width: 100%;
+        box-sizing: border-box;
+        box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-control:focus {
+        outline: none;
+        border-color: var(--primary-light);
+        box-shadow: 0 0 0 3px rgba(111, 66, 193, 0.2);
+    }
+
+    .form-control::placeholder {
+        color: var(--text);
+        opacity: 0.5;
+        font-size: 0.9rem;
+    }
+
+    /* Submit Button Styling */
+    .btn-submit {
+        background: var(--primary);
+        border: none;
+        padding: 10px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: var(--text-light);
+        width: 100%;
+        transition: background-color 0.3s ease;
+        height: 45px;
+        text-transform: uppercase;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .btn-submit:hover {
+        background: var(--primary-light);
+        transform: translateY(-2px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .postcard-container {
+            max-width: 280px;
+            padding: 15px;
+        }
+
+        .form-control {
+            font-size: 0.85rem;
+            padding: 8px 10px;
+            height: 40px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px;
+            height: 40px;
+        }
+
+        h2 {
+            font-size: 2rem;
+        }
+    }
+</style>

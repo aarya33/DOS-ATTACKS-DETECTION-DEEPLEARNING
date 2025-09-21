@@ -1,0 +1,185 @@
+{% include 'user_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Profile
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Profile Card -->
+    <div class="row justify-content-center mb-5">
+        {% for i in view_user %}
+        <div class="col-md-6 col-lg-4">
+            <div class="profile-card shadow-sm">
+                <div class="profile-header">
+                    {% if i.photo %}
+                        <img src="{{i.photo}}" alt="{{i.name}}'s Photo" class="profile-photo">
+                    {% else %}
+                        <div class="profile-placeholder">No Photo</div>
+                    {% endif %}
+                </div>
+                <div class="profile-body">
+                    <h2 class="profile-name">{{i.name}}</h2>
+                    <div class="profile-details">
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-phone"></i> Phone:</span>
+                            <span class="detail-value">{{i.phone}}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-map-marker-alt"></i> Place:</span>
+                            <span class="detail-value">{{i.place}}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-map-pin"></i> PIN:</span>
+                            <span class="detail-value">{{i.pin}}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-birthday-cake"></i> Age:</span>
+                            <span class="detail-value">{{i.age}}</span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-id-card"></i> ID Proof:</span>
+                            <span class="detail-value">
+                                <a href="{{ i.id_proof }}" target="_blank" class="btn btn-outline-primary btn-sm">
+                                    <i class="fas fa-file-alt"></i> View ID Proof
+                                </a>
+                            </span>
+                        </div>
+                        <div class="detail-item">
+                            <span class="detail-label"><i class="fas fa-envelope"></i> Email:</span>
+                            <span class="detail-value">{{i.email}}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1;
+        --primary-light: #8565c4;
+        --background: #e8eaf6;
+        --card-bg: #f8f9fa;
+        --text: #333333;
+        --text-dark: #666666;
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Profile Card Styling */
+    .profile-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .profile-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .profile-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 12px 15px;
+        color: #ffffff;
+        text-align: center;
+    }
+
+    .profile-photo {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid #fff;
+    }
+
+    .profile-placeholder {
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        background-color: #e9ecef;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #6c757d;
+        font-size: 1rem;
+        font-weight: 500;
+        margin: 0 auto;
+    }
+
+    .profile-body {
+        padding: 20px;
+        background-color: var(--background);
+    }
+
+    .profile-name {
+        font-size: 1.5rem;
+        font-weight: 600;
+        color: var(--primary);
+        margin-bottom: 15px;
+        text-align: center;
+    }
+
+    .profile-details {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .detail-item {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(111, 66, 193, 0.2);
+        transition: background-color 0.3s ease;
+    }
+
+    .detail-item:hover {
+        background-color: #d1c4e9;
+    }
+
+    .detail-label {
+        font-weight: 600;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .detail-value {
+        color: var(--text);
+        font-weight: 400;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .profile-card {
+            margin: 0 15px;
+        }
+        .profile-photo, .profile-placeholder {
+            width: 100px;
+            height: 100px;
+        }
+        .profile-name {
+            font-size: 1.25rem;
+        }
+        .detail-item {
+            padding: 8px 0;
+            font-size: 0.875rem;
+        }
+        .display-4 {
+            font-size: 2.5rem;
+        }
+    }
+</style>

@@ -1,0 +1,191 @@
+{% include 'admin_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Update Branch
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Update Form -->
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="branch-card shadow-sm">
+                <form method="POST" class="branch-form">
+                    <div class="form-group">
+                        <label for="name"><i class="fas fa-building"></i> Name</label>
+                        <input type="text" value="{{branch.name}}" name="name" id="name" class="form-control" pattern="[a-zA-Z ]+" title="Alphabets Only" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="place"><i class="fas fa-map-marker-alt"></i> Place</label>
+                        <input type="text" value="{{branch.place}}" name="place" id="place" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone"><i class="fas fa-phone"></i> Phone</label>
+                        <input type="text" value="{{branch.phone}}" name="phone" id="phone" class="form-control" pattern="[0-9]{10}" title="10 Digits Only" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="ifsc_code"><i class="fas fa-code-branch"></i> IFSC Code</label>
+                        <input type="text" value="{{branch.ifsc_code}}" name="ifsc_code" id="ifsc_code" class="form-control" pattern="[A-Za-z]{4}[0-9]{7}" title="4 Letters followed by 7 Digits" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email"><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" value="{{branch.email}}" name="email" id="email" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="post"><i class="fas fa-mail-bulk"></i> Post</label>
+                        <input type="text" value="{{branch.post}}" name="post" id="post" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="pin"><i class="fas fa-map-pin"></i> Pin</label>
+                        <input type="text" value="{{branch.pin}}" name="pin" id="pin" class="form-control" pattern="[0-9]{6}" title="6 Digits Only" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bruname"><i class="fas fa-user"></i> Username</label>
+                        <input type="text" value="{{branch.login.username}}" name="bruname" id="bruname" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bpassw"><i class="fas fa-lock"></i> Password</label>
+                        <input type="password" value="{{branch.login.password}}" name="bpassw" id="bpassw" class="form-control" required>
+                    </div>
+                    <div class="form-actions">
+                        <input type="submit" name="login" class="btn btn-submit" value="Update Branch">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #2d1b47; /* Deep purple-gray background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #e6e6e6; /* Very light gray text */
+        --text-dark: #b3b3b3; /* Darker gray text for secondary */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Branch Card */
+    .branch-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+        margin-bottom: 200px; /* Retained your original spacing */
+    }
+
+    .branch-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: var(--text);
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .branch-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

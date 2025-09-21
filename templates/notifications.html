@@ -1,0 +1,315 @@
+{% include 'admin_header.html' %}
+<div class="container mt-5">
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Notifications
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+
+    <!-- Notification Form -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="notification-card shadow-sm">
+                <form method="POST" class="notification-form">
+                    <div class="form-group">
+                        <label for="notification"><i class="fas fa-bell"></i> Notification</label>
+                        <textarea name="notification" id="notification" rows="2" placeholder="Add notifications" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <input type="submit" name="login" class="btn btn-submit" value="Add Notification">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notifications Table -->
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <div class="table-container shadow-lg">
+                <div class="table-header">
+                    <h3 class="table-title"><i class="fas fa-table"></i> Notifications List</h3>
+                </div>
+                <div class="table-responsive">
+                    <table class="notification-table">
+                        <thead>
+                            <tr>
+                                <th><i class="fas fa-bell"></i> Notification</th>
+                                <th><i class="fas fa-calendar-alt"></i> Date</th>
+                                <th><i class="fas fa-cog"></i> Action</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for i in users %}
+                            <tr>
+                                <td class="notification-cell">{{i.notification}}</td>
+                                <td class="date-cell">{{i.date}}</td>
+                                <td class="action-cell">
+                                    <a href="/noti_delete/{{i.notification_id}}" class="btn btn-delete">Delete</a>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #e8eaf6; /* Soft lavender background (replacing #2d1b47) */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #333333; /* Darker text for contrast on light bg */
+        --text-dark: #666666; /* Darker gray for secondary text */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Notification Card */
+    .notification-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+    }
+
+    .notification-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        resize: vertical;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: #ffffff;
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+    }
+
+    /* Enhanced Table Container */
+    .table-container {
+        background-color: var(--card-bg);
+        border-radius: 1rem;
+        box-shadow: 0 6px 20px var(--shadow);
+        overflow: hidden;
+        margin-bottom: 200px;
+        position: relative;
+    }
+
+    .table-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 15px;
+        text-align: center;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .table-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: #ffffff;
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .notification-table {
+        width: 100%;
+        border-collapse: collapse; /* Ensures continuous borders */
+        background-color: var(--background); /* Soft lavender */
+    }
+
+    .notification-table thead {
+        position: sticky;
+        top: 0;
+        z-index: 1;
+    }
+
+    .notification-table thead tr {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        color: #ffffff;
+    }
+
+    .notification-table th {
+        padding: 14px;
+        text-align: center;
+        font-weight: 600;
+        color: #ffffff;
+        vertical-align: middle;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        border: 1px solid rgba(255, 255, 255, 0.3); /* White border for header */
+    }
+
+    .notification-table th i {
+        margin-right: 8px;
+        font-size: 1.1rem;
+    }
+
+    .notification-table td {
+        padding: 12px;
+        text-align: center;
+        color: var(--text);
+        vertical-align: middle;
+        border: 1px solid rgba(111, 66, 193, 0.3); /* Light purple border for visibility */
+    }
+
+    .notification-table tbody tr {
+        background: var(--background); /* Solid lavender instead of gradient */
+        transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    }
+
+    .notification-table tbody tr:hover {
+        transform: scale(1.02);
+        box-shadow: 0 0 15px rgba(111, 66, 193, 0.5);
+        background-color: #d1c4e9; /* Light lavender hover */
+    }
+
+    /* Unique Column Styling */
+    .notification-cell {
+        font-style: italic;
+        padding-left: 20px;
+        text-align: left;
+    }
+
+    .date-cell {
+        font-family: monospace;
+        color: #6f42c1; /* Purple for contrast */
+    }
+
+    .action-cell {
+        background: rgba(111, 66, 193, 0.05); /* Subtle purple overlay */
+    }
+
+    .btn-delete {
+        background-color: #c0392b;
+        border-color: #c0392b;
+        padding: 5px 15px;
+        font-size: 0.9rem;
+        border-radius: 0.5rem;
+        color: #ffffff;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-delete:hover {
+        background-color: #a93226;
+        border-color: #a93226;
+        transform: scale(1.1);
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .notification-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .notification-table th, .notification-table td {
+            font-size: 0.85rem;
+            padding: 8px;
+        }
+
+        .btn-delete {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

@@ -1,0 +1,322 @@
+{% include 'bank_header.html' %}
+<div class="container mt-5">
+    {% if branch %}
+    <!-- Account Details Section -->
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Account Details
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-10">
+            <div class="accounts-container">
+                {% for i in branch %}
+                <div class="account-card shadow-sm">
+                    <div class="account-header">
+                        <h3 class="account-title"><i class="fas fa-university"></i> Account: {{i.account_no}}</h3>
+                    </div>
+                    <div class="account-body">
+                        <p><i class="fas fa-wallet"></i> Balance: <span>{{i.balance_amount}}</span></p>
+                        <p><i class="fas fa-code-branch"></i> IFSC Code: <span>{{i.ifsc_code}}</span></p>
+                        <div class="account-actions">
+                            <a href="/bank_deposit/{{i.account_id}}" class="btn btn-action btn-deposit"><i class="fas fa-plus"></i> Deposit</a>
+                            <a href="/bank_withdrawal/{{i.account_id}}" class="btn btn-action btn-withdraw"><i class="fas fa-minus"></i> Withdraw</a>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    {% else %}
+    <!-- Account Registration Section -->
+    <header class="text-center mb-5" style="margin-top:200px;">
+        <h1 class="display-4 fw-bold text-primary position-relative d-inline-block">
+            Account Registration
+            <span class="underline-effect"></span>
+        </h1>
+    </header>
+    <div class="row justify-content-center mb-5">
+        <div class="col-md-6">
+            <div class="registration-card shadow-sm">
+                <form method="POST" class="registration-form">
+                    {% csrf_token %}
+                    <div class="form-group">
+                        <label for="account_no"><i class="fas fa-university"></i> Account Number</label>
+                        <input type="text" name="account_no" id="account_no" class="form-control" required 
+                            pattern="\d{8,20}" title="Account number must be 8 to 20 digits" 
+                            onkeypress="return event.charCode >= 48 && event.charCode <= 57" placeholder="Enter 8-20 digits">
+                    </div>
+                    <div class="form-group">
+                        <label for="balance_amount"><i class="fas fa-wallet"></i> Balance Amount</label>
+                        <input type="text" name="balance_amount" id="balance_amount" class="form-control" required 
+                            placeholder="Enter amount">
+                    </div>
+                    <div class="form-group">
+                        <label for="ifsc_code"><i class="fas fa-code-branch"></i> IFSC Code</label>
+                        <input type="text" name="ifsc_code" id="ifsc_code" class="form-control" 
+                            pattern="[A-Za-z]{4}[0-9]{7}" title="4 Letters followed by 7 Digits" 
+                            placeholder="e.g., ABCD1234567">
+                    </div>
+                    <div class="form-actions">
+                        <input type="submit" name="login" class="btn btn-submit" value="Register">
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% include 'footer.html' %}
+
+<style>
+    /* Polaris Purple Theme */
+    :root {
+        --primary: #6f42c1; /* Vivid Polaris Purple */
+        --primary-light: #8565c4; /* Lighter purple for accents */
+        --background: #2d1b47; /* Deep purple-gray background */
+        --card-bg: #f8f9fa; /* Light gray card */
+        --text: #e6e6e6; /* Very light gray text */
+        --text-dark: #b3b3b3; /* Darker gray text for secondary */
+        --shadow: rgba(0, 0, 0, 0.2);
+    }
+
+    /* Accounts Container */
+    .accounts-container {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 20px;
+        justify-content: center;
+        padding: 0 15px;
+    }
+
+    .account-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        width: 100%;
+        max-width: 350px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .account-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+    }
+
+    .account-header {
+        background: linear-gradient(135deg, var(--primary), var(--primary-light));
+        padding: 15px;
+        text-align: center;
+    }
+
+    .account-title {
+        font-size: 1.25rem;
+        font-weight: 600;
+        color: var(--text);
+        margin: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .account-body {
+        padding: 20px;
+        background-color: var(--background);
+    }
+
+    .account-body p {
+        margin: 10px 0;
+        color: var(--text);
+        font-size: 0.95rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .account-body i {
+        color: var(--primary-light);
+        font-size: 1.1rem;
+        width: 20px;
+        text-align: center;
+    }
+
+    .account-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 15px;
+    }
+
+    .btn-action {
+        flex: 1;
+        padding: 8px 15px;
+        font-size: 0.9rem;
+        border-radius: 4px;
+        color: var(--text);
+        text-align: center;
+        transition: background-color 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+    }
+
+    .btn-deposit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+    }
+
+    .btn-deposit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+    }
+
+    .btn-withdraw {
+        background-color: #dc3545; /* Red for withdraw */
+        border-color: #dc3545;
+    }
+
+    .btn-withdraw:hover {
+        background-color: #c82333;
+        border-color: #c82333;
+    }
+
+    /* Registration Card */
+    .registration-card {
+        background-color: var(--card-bg);
+        border-radius: 0.75rem;
+        box-shadow: 0 4px 8px var(--shadow);
+        padding: 30px;
+        background: linear-gradient(135deg, var(--card-bg), #e8ecef);
+    }
+
+    .registration-form {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .form-group {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .form-group label {
+        font-size: 1rem;
+        font-weight: 500;
+        color: var(--text-dark);
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .form-group label i {
+        color: var(--primary);
+        font-size: 1.1rem;
+    }
+
+    .form-control {
+        padding: 10px 15px;
+        border-radius: 0.5rem;
+        border: 1px solid var(--primary-light);
+        font-size: 1rem;
+        color: var(--text-dark);
+        background-color: #fff;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 0.2rem rgba(111, 66, 193, 0.25);
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: var(--text-dark);
+        opacity: 0.7;
+    }
+
+    .form-actions {
+        text-align: center;
+    }
+
+    .btn-submit {
+        background-color: var(--primary);
+        border-color: var(--primary);
+        padding: 10px 20px;
+        font-size: 1rem;
+        border-radius: 0.5rem;
+        color: var(--text);
+        width: 100%;
+        max-width: 200px;
+        transition: background-color 0.3s ease;
+    }
+
+    .btn-submit:hover {
+        background-color: var(--primary-light);
+        border-color: var(--primary-light);
+    }
+
+    /* Heading Styling */
+    .underline-effect {
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 60px;
+        height: 4px;
+        background: linear-gradient(to right, var(--primary), var(--primary-light));
+        border-radius: 2px;
+    }
+
+    .text-primary {
+        color: var(--primary) !important;
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+        .account-card {
+            max-width: 300px;
+        }
+
+        .account-title {
+            font-size: 1.1rem;
+        }
+
+        .account-body p {
+            font-size: 0.9rem;
+        }
+
+        .btn-action {
+            font-size: 0.85rem;
+            padding: 6px 12px;
+        }
+
+        .registration-card {
+            padding: 20px;
+        }
+
+        .form-control {
+            font-size: 0.9rem;
+            padding: 8px 12px;
+        }
+
+        .btn-submit {
+            font-size: 0.9rem;
+            padding: 8px 15px;
+        }
+
+        .display-4 {
+            font-size: 2.5rem;
+        }
+
+        .underline-effect {
+            width: 40px;
+        }
+    }
+</style>

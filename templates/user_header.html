@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>User Dashboard - ZenoBank</title>
+  <meta name="description" content="">
+  <meta name="keywords" content="">
+
+  <!-- Favicons -->
+  <link href="/static/assets/img/favicon.png" rel="icon">
+  <link href="/static/assets/img/apple-touch-icon.png" rel="apple-touch-icon">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com" rel="preconnect">
+  <link href="https://fonts.gstatic.com" rel="preconnect" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&family=Raleway:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
+
+  <!-- Vendor CSS Files -->
+  <link href="/static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="/static/assets/vendor/aos/aos.css" rel="stylesheet">
+  <link href="/static/assets/vendor/glightbox/css/glightbox.min.css" rel="stylesheet">
+  <link href="/static/assets/vendor/swiper/swiper-bundle.min.css" rel="stylesheet">
+
+  <!-- Main CSS File -->
+  <link href="/static/assets/css/main.css" rel="stylesheet">
+</head>
+
+<body class="index-page">
+  <header id="header" class="header d-flex align-items-center fixed-top">
+    <div class="container-fluid container-xl position-relative d-flex align-items-center">
+      <a href="/" class="logo d-flex align-items-center me-auto">
+        <h1 class="sitename"><i class="fas fa-university"></i> ZenoBank</h1>
+      </a>
+
+      <nav id="navmenu" class="navmenu">
+        <ul>
+          <li><a href="/" class="nav-link active"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="/view_user" class="nav-link"><i class="fas fa-user"></i> View Profile</a></li>
+          <li><a href="/user_complaint" class="nav-link"><i class="fas fa-envelope"></i> Send Complaint</a></li>
+          <li><a href="/transaction_history" class="nav-link"><i class="fas fa-history"></i> Transaction History</a></li>
+          <li><a href="/user_balance" class="nav-link"><i class="fas fa-wallet"></i> Check Balance</a></li>
+          <li><a href="/" class="nav-link logout"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+        </ul>
+        <i class="mobile-nav-toggle d-xl-none fas fa-bars"></i>
+      </nav>
+    </div>
+  </header>
+
+<style>
+  /* Polaris Purple Theme */
+  :root {
+    --primary: #6f42c1; /* Vivid Polaris Purple (kept for reference) */
+    --primary-light: #8565c4; /* Lighter purple for accents */
+    --background: #e8eaf6; /* Soft lavender background */
+    --card-bg: #f8f9fa; /* Light gray card */
+    --text: #333333; /* Darker text for contrast */
+    --text-dark: #666666; /* Darker gray for secondary text */
+    --shadow: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Header Styling */
+  .header {
+    background-color: #000000; /* Solid black */
+    padding: 15px 0;
+    box-shadow: 0 4px 8px var(--shadow);
+    transition: background-color 0.3s ease;
+  }
+
+  .header.fixed-top {
+    z-index: 1030;
+  }
+
+  /* Logo */
+  .logo {
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .logo:hover {
+    transform: scale(1.05);
+  }
+
+  .sitename {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .sitename i {
+    font-size: 1.5rem;
+    color: #ffffff;
+  }
+
+  /* Navigation Menu */
+  .navmenu ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 20px;
+  }
+
+  .navmenu .nav-link {
+    color: #ffffff;
+    font-size: 1rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  }
+
+  .navmenu .nav-link:hover,
+  .navmenu .nav-link.active {
+    background-color: rgba(255, 255, 255, 0.2);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .navmenu .nav-link i {
+    font-size: 1.1rem;
+  }
+
+  .navmenu .logout {
+    background-color: #00b4b4; /* Teal for logout */
+    padding: 10px 20px;
+  }
+
+  .navmenu .logout:hover {
+    background-color: #008080; /* Darker teal on hover */
+    transform: translateY(-2px);
+  }
+
+  /* Mobile Toggle */
+  .mobile-nav-toggle {
+    color: #ffffff;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+
+  .mobile-nav-toggle:hover {
+    color: var(--primary-light);
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .header {
+      padding: 10px 0;
+    }
+
+    .sitename {
+      font-size: 1.5rem;
+    }
+
+    .sitename i {
+      font-size: 1.25rem;
+    }
+
+    .navmenu ul {
+      flex-direction: column;
+      position: absolute;
+      top: 60px;
+      left: 0;
+      right: 0;
+      background-color: #000000; /* Match black header */
+      padding: 15px;
+      box-shadow: 0 4px 8px var(--shadow);
+      display: none;
+    }
+
+    .navmenu.active ul {
+      display: flex;
+    }
+
+    .navmenu .nav-link {
+      font-size: 0.95rem;
+      padding: 8px 12px;
+    }
+
+    .mobile-nav-toggle {
+      font-size: 1.25rem;
+    }
+  }
+</style>
+
+<!-- Vendor JS Files -->
+<script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/vendor/php-email-form/validate.js"></script>
+<script src="/static/assets/vendor/aos/aos.js"></script>
+<script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+<script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+<!-- Main JS File -->
+<script src="/static/assets/js/main.js"></script>
+
+<script>
+  document.querySelector('.mobile-nav-toggle').addEventListener('click', function() {
+    document.querySelector('.navmenu').classList.toggle('active');
+  });
+</script>

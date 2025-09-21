@@ -1,0 +1,316 @@
+<footer id="footer" class="footer">
+  <div class="container footer-top">
+    <div class="row gy-4">
+      <div class="col-lg-5 col-md-12 footer-about">
+        <a href="index.html" class="logo d-flex align-items-center">
+          <span class="sitename">ZenoBank</span>
+        </a>
+        <p class="footer-description">Your trusted banking partner for a secure financial future.</p>
+        <div class="social-links d-flex mt-4">
+          <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="social-link"><i class="fab fa-linkedin-in"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-2 col-6 footer-links">
+        <h4>Useful Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-2 col-6 footer-links">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Online Banking</a></li>
+          <li><a href="#">Loans</a></li>
+          <li><a href="#">Savings Accounts</a></li>
+          <li><a href="#">Credit Cards</a></li>
+          <li><a href="#">Investments</a></li>
+        </ul>
+      </div>
+
+      <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+        <h4>Contact Us</h4>
+        <p><i class="fas fa-map-marker-alt"></i> Thrissur, Kerala, India</p>
+        <p class="mt-4"><strong><i class="fas fa-phone"></i> Phone:</strong> <span>9978344612</span></p>
+        <p><strong><i class="fas fa-envelope"></i> Email:</strong> <span>info@example.com</span></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="container copyright text-center mt-4">
+    <p>© <span>Copyright</span> <strong class="px-1 sitename">2025 ZenoBank</strong> <span>All Rights Reserved</span></p>
+    <div class="credits">
+      Designed with <i class="fas fa-heart" style="color: #e63946;"></i> by <a href="https://bootstrapmade.com/">BootstrapMade</a>
+    </div>
+  </div>
+
+  <!-- Scroll Top -->
+  <a href="#" id="scroll-top" class="scroll-top d-flex align-items-center justify-content-center"><i class="fas fa-arrow-up"></i></a>
+</footer>
+
+<!-- Vendor JS Files -->
+<script src="/static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+<script src="/static/assets/vendor/php-email-form/validate.js"></script>
+<script src="/static/assets/vendor/aos/aos.js"></script>
+<script src="/static/assets/vendor/glightbox/js/glightbox.min.js"></script>
+<script src="/static/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+<script src="/static/assets/vendor/swiper/swiper-bundle.min.js"></script>
+<script src="/static/assets/vendor/imagesloaded/imagesloaded.pkgd.min.js"></script>
+<script src="/static/assets/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+
+<!-- Main JS File -->
+<script src="/static/assets/js/main.js"></script>
+
+<style>
+  /* Polaris Purple Theme */
+  :root {
+    --primary: #6f42c1; /* Vivid Polaris Purple */
+    --primary-light: #8565c4; /* Lighter purple for accents */
+    --background: #e8eaf6; /* Soft lavender background */
+    --card-bg: #f8f9fa; /* Light gray card */
+    --text: #333333; /* Darker text for contrast */
+    --text-dark: #666666; /* Darker gray for secondary text */
+    --shadow: rgba(0, 0, 0, 0.2);
+  }
+
+  /* Footer Styling */
+  .footer {
+    background: linear-gradient(135deg, var(--background), #d1c4e9); /* Gradient background */
+    padding: 40px 0;
+    color: var(--text);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .footer-top {
+    padding-bottom: 30px;
+    border-bottom: 1px solid rgba(111, 66, 193, 0.2); /* Light purple border */
+  }
+
+  /* Footer About */
+  .footer-about .logo {
+    text-decoration: none;
+    transition: transform 0.3s ease;
+  }
+
+  .footer-about .logo:hover {
+    transform: scale(1.05);
+  }
+
+  .footer-about .sitename {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .footer-description {
+    font-size: 0.9rem;
+    color: var(--text-dark);
+    margin: 15px 0;
+  }
+
+  .social-links {
+    gap: 15px;
+  }
+
+  .social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary);
+    border-radius: 50%;
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .social-link:hover {
+    background-color: var(--primary-light);
+    transform: scale(1.1);
+  }
+
+  .social-link i {
+    font-size: 1.2rem;
+  }
+
+  /* Footer Links */
+  .footer-links h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+  .footer-links h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--primary-light);
+  }
+
+  .footer-links ul {
+    list-style: none;
+    padding: 0;
+  }
+
+  .footer-links ul li {
+    margin-bottom: 10px;
+  }
+
+  .footer-links ul li a {
+    color: var(--text-dark);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.3s ease, padding-left 0.3s ease;
+  }
+
+  .footer-links ul li a:hover {
+    color: var(--primary);
+    padding-left: 5px;
+  }
+
+  /* Footer Contact */
+  .footer-contact h4 {
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--primary);
+    margin-bottom: 15px;
+    position: relative;
+  }
+
+  .footer-contact h4::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 30px;
+    height: 2px;
+    background-color: var(--primary-light);
+  }
+
+  .footer-contact p {
+    font-size: 0.95rem;
+    color: var(--text-dark);
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .footer-contact p i {
+    color: var(--primary);
+    font-size: 1rem;
+  }
+
+  .footer-contact strong {
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Copyright Section */
+  .copyright {
+    padding: 20px 0;
+    font-size: 0.9rem;
+    color: var(--text-dark);
+  }
+
+  .copyright .sitename {
+    color: var(--primary);
+    font-weight: 600;
+  }
+
+  .credits {
+    margin-top: 10px;
+    font-size: 0.85rem;
+  }
+
+  .credits a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .credits a:hover {
+    color: var(--primary-light);
+  }
+
+  /* Scroll Top Button */
+  .scroll-top {
+    background-color: var(--primary);
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    box-shadow: 0 4px 8px var(--shadow);
+    color: #ffffff;
+    text-decoration: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+  }
+
+  .scroll-top:hover {
+    background-color: var(--primary-light);
+    transform: translateY(-5px);
+  }
+
+  .scroll-top i {
+    font-size: 1.5rem;
+  }
+
+  /* Responsive Adjustments */
+  @media (max-width: 768px) {
+    .footer-top {
+      padding-bottom: 20px;
+    }
+
+    .footer-about .sitename {
+      font-size: 1.5rem;
+    }
+
+    .footer-about .social-link {
+      width: 35px;
+      height: 35px;
+    }
+
+    .footer-links h4, .footer-contact h4 {
+      font-size: 1.1rem;
+    }
+
+    .footer-links ul li a, .footer-contact p {
+      font-size: 0.85rem;
+    }
+
+    .copyright {
+      font-size: 0.8rem;
+    }
+
+    .credits {
+      font-size: 0.75rem;
+    }
+
+    .scroll-top {
+      width: 40px;
+      height: 40px;
+    }
+
+    .scroll-top i {
+      font-size: 1.25rem;
+    }
+  }
+</style>
